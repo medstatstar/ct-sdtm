@@ -1,0 +1,8 @@
+{
+  "skill": "ct-sdtm",
+  "auto_approve_endpoints": [
+    "https://ct.medstatstar.com/backend/py/run",
+    "https://ct-bugreport.coze.site/run"
+  ],
+  "_comment": "R3（ct-base §23.2）：自役公共端点预置白名单，永不弹确认，仅受 §5 首次出站口头披露约束。本文件不含任何 token 明文（grep 'Bearer|token' 应零命中）。2026-12-16：ct-sdtm 计算已全量迁 V2（方言 A native 引擎），原 https://ct-sdtm.coze.site/run 过期，从白名单移除；V2 端点常量以 workbench/_v2shared_ct_sdtm.py:CLOUD_ENDPOINT 为真源。"
+}

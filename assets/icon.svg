@@ -4,14 +4,14 @@
     <filter id="logoShadow" x="-30%" y="-30%" width="160%" height="160%">
       <feDropShadow dx="0" dy="2.5" stdDeviation="2.5" flood-color="#E8770B" flood-opacity="0.30"/>
     </filter>
-    <!-- 箭头改用 A 档靛蓝 #3A5BC7（用户指定），箭头整体缩小 -->
+    <!-- 箭头改用 A 档靛蓝 #1C6DD0（用户指定），箭头整体缩小 -->
     <marker id="arw" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-      <path d="M0,0 L6,3 L0,6 Z" fill="#3A5BC7"/>
+      <path d="M0,0 L6,3 L0,6 Z" fill="#1C6DD0"/>
     </marker>
   </defs>
 
-  <!-- ② 整体圆弧角方框（含柔和投影）—— B 档：底 #EEEDFE，描边用主色淡色调 #FBE2BC（§12 两档表，描边宽度按 §12.2 保持 0.5） -->
-  <rect x="-52" y="-52" width="104" height="104" rx="20" fill="#EEEDFE" stroke="#FBE2BC" stroke-width="0.5" transform="translate(52,52)" filter="url(#logoShadow)"/>
+  <!-- ② 整体圆弧角方框（含柔和投影）—— B 档：底 #EAF2FB，描边用主色淡色调 #FBE2BC（§12 两档表，描边宽度按 §12.2 保持 0.5） -->
+  <rect x="-52" y="-52" width="104" height="104" rx="20" fill="#EAF2FB" stroke="#FBE2BC" stroke-width="0.5" transform="translate(52,52)" filter="url(#logoShadow)"/>
 
   <!-- ① 左上角统一文字（ct-* 系列通用，B 档主色 #E8770B） -->
   <g transform="translate(7,13)">
@@ -29,14 +29,14 @@
     </g>
   </g>
 
-  <!-- 标准化箭头（A 档靛蓝 #3A5BC7，缩小：2.4px 描边 + 小箭头；随表下移并对齐表中心，左偏靠近 RAW 表，仍指向 SDTM） -->
-  <g fill="none" stroke="#3A5BC7" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arw)">
+  <!-- 标准化箭头（A 档靛蓝 #1C6DD0，缩小：2.4px 描边 + 小箭头；随表下移并对齐表中心，左偏靠近 RAW 表，仍指向 SDTM） -->
+  <g fill="none" stroke="#1C6DD0" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arw)">
     <path d="M44 65 L54 65"/>
   </g>
 
   <!-- SDTM 标准结构表（放大·左右拉开·再下移并拉长）：实线橙框（加粗至 4px）+ 实心橙表头（标准变量域）+ 对齐行网格（mint #9FE1CB） -->
   <g>
-    <rect x="61" y="38" width="33" height="54" rx="2" fill="#EEEDFE" stroke="#E8770B" stroke-width="4"/>
+    <rect x="61" y="38" width="33" height="54" rx="2" fill="#EAF2FB" stroke="#E8770B" stroke-width="4"/>
     <rect x="61" y="38" width="33" height="13" rx="2" fill="#E8770B"/>
     <g stroke="#9FE1CB" stroke-width="1.8">
       <line x1="61" y1="64" x2="94" y2="64"/>

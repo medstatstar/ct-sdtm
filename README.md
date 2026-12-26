@@ -6,18 +6,16 @@
   <img src="assets/icon.svg" width="240" height="240" alt="ct-sdtm logo"/>
 </div>
 
-> **Tier: B (confidential input · processed locally · no egress)** | Lifecycle stage: ⑤ Data management (conversion)
-
-Maps sponsor raw data into compliant SDTM datasets per the **CDISC SDTMIG v3.4** standard (mandatory at FDA since 2025-03-15): applies controlled-terminology validation, runs compliance checks, and prepares submission-ready XPT v5 + Define-XML v2.1 source metadata. Also supports reverse CRF field matching, SDRG/ADRG reviewer's-guide drafts, and synthetic test-data generation. **Processed entirely locally; confidential data never leaves the machine.**
-
----
-
 ## How to Use This Skill
 
-This is a **Tier B skill**: the skill package is **not publicly released** (only this document and whitelist files are public; for custom / on-prem deployment, please contact the author). The two usage modes below are therefore **the full-featured edition vs. the shared online edition**:
+> **Tier: B (confidential input)** | Lifecycle stage: ⑤ Data management (conversion). Turn sponsor raw data into compliant SDTM datasets.
 
-1. **Conversation prompts (full-featured)**: Load this skill in WorkBuddy or another AI agent and describe your needs in natural language; the skill performs the real mapping locally and reports results. All cases and capabilities described in this document are fully delivered through this mode.
-2. **Workbench UI (no installation required)**: Visit the ct-series unified web portal **https://ct.medstatstar.com** directly to use the publicly provided features in your browser. All users share a daily pool of free quota, but data must be sent to the Coze server for processing — please evaluate and control the risk yourself.
+Choose one of the following ways to use it:
+
+1. **Web interface (recommended)**: open **https://ct.medstatstar.com** — no installation; guided screens and examples, a shared daily free quota, and data processed on our own server (de-identified before submission).
+2. **Installed skill**: for users embedding the full raw → SDTM mapping, controlled-terminology validation and pre-submission compliance workflow into their own systems; ships source and calling interfaces. Contact the author for custom / on-prem deployment.
+
+Not sure which to choose? Try the web interface first; install the local skill only when you need local integration.
 
 ---
 
@@ -54,7 +52,7 @@ Grouped by usage scenario; every row includes a phrase you can **copy verbatim**
 | Controlled-terminology validation | Enumeration checks, near-miss suggestions, version switching; violations carry rule IDs | "Check whether AESEV and RACE values conform" |
 | Dataset compliance check | CORE rule set + model-level general rules + column-order / structure / value-level checks | "Run a full SDTM compliance validation" |
 | Cross-domain reference consistency | Subject parent keys, arm-code subsets, visit / epoch / element declarations | "Check whether cross-domain references are right" |
-| Pinnacle 21-aligned validation | P21-compatible rule set with FDA / PMDA / NMPA severity and readiness scoring | "Run it the Pinnacle 21 way" |
+| 主流校验工具-aligned validation | 主流校验工具-compatible rule set with FDA / PMDA / NMPA severity and readiness scoring | "Run it the 主流校验工具 way" |
 | Define-XML self-check | Definition metadata reconciled against datasets | "Validate my define.xml" |
 | Custom validation rules | Enterprise rule pack, isomorphic to built-in rules, self-checked before save | "Add our internal data-quality rules" |
 | Auto-fix | Auto-fixable issues produce a corrected file with a per-change log | "Fix what you can automatically and give it to me" |
@@ -162,7 +160,7 @@ Grouped by usage scenario; every row includes a phrase you can **copy verbatim**
 > My EDC export column names differ — gender→性别, adv_event→不良事件; I dropped in a column-map file to map by it.
 
 **Assistant replies (sketch):**
-> Loaded your column-map file as a column-alias override: gender→SEX, adv_event→AETERM, ae_start→AESTDAT. Mapping complete with 0 required-field gaps; uncovered columns fall back to default rules. In the mapping provenance these variables are marked as coming from your spec (distinct from the built-in alias table), so you can check which columns came from your EDC spec.
+> Loaded your column-map file as a column-alias override: gender→SEX, adv_event→AETERM, ae_start→AESTDTC. Mapping complete with 0 required-field gaps; uncovered columns fall back to default rules. In the mapping provenance these variables are marked as coming from your spec (distinct from the built-in alias table), so you can check which columns came from your EDC spec.
 
 **🖥️ Workbench:**
 > The built-in alias table covers common EDC column names; fully custom names should go through the local full-featured edition with a mapping file.
@@ -299,13 +297,13 @@ Grouped by usage scenario; every row includes a phrase you can **copy verbatim**
 **🖥️ Workbench:**
 > Tick "XPT v5 export" in the "Mapping" view; artifacts include sdtm_<domain>.xpt and define.xml (fetched together via "Download all as ZIP").
 
-### Case 16 · Pinnacle 21-aligned rule validation
+### Case 16 · 主流校验工具-aligned rule validation
 
 **You say:**
-> Our auditors run everything through Pinnacle 21 — can you align with its conventions?
+> Our auditors run everything through 主流校验工具 — can you align with its conventions?
 
 **Assistant replies (sketch):**
-> Yes. P21-compatible rule validation executed:
+> Yes. 主流校验工具-compatible rule validation executed:
 >
 > 1. SDTM dataset rules — three-agency severity (FDA / PMDA / NMPA);
 > 2. Define-XML metadata self-check — definition vs. dataset reconciliation, with a known-deviation register;
@@ -323,7 +321,7 @@ Grouped by usage scenario; every row includes a phrase you can **copy verbatim**
 > Draft generated per the PhUSE cSDRG v1.3 / ADRG v1.2 section skeletons (Chinese / English / bilingual): consistency checks, methodology, and change-history sections are auto-filled from define.xml and the datasets; anything that cannot be filled is explicitly marked [TBC] and funneled into the review checklist — nothing is fabricated; a statistical-programmer review checklist is attached (TBC items / rule alerts / consistency / missing, four sections). Positioned as a **draft framework** — never final, never a substitute for statistical-programming review.
 
 **🖥️ Workbench:**
-> The "Reviewer's Guide" page takes define.xml (ADRG additionally needs the ADaM define.xml) plus optional P21 report / protocol / SAP.
+> The "Reviewer's Guide" page takes define.xml (ADRG additionally needs the ADaM define.xml) plus optional 主流校验工具 report / protocol / SAP.
 
 ### Case 18 · Synthetic SDTM test data
 
@@ -448,23 +446,37 @@ A: Two parts:
 
 ---
 
-## Version Baseline & Security Model (Tier B, highest priority)
+## Version Baseline & Security Model (Tier B)
 
 - **Version baseline**: mapping rules and controlled terminology always follow **SDTMIG v3.4** + **Define-XML v2.1** — do not carry over v3.2.
-- **Local processing**: raw / spec / artifacts all stay local; no reading of private user files without explicit authorization.
-- **Zero network**: `network: none` by default; controlled terminology is bundled locally, never fetched online.
+- **Local processing**: raw / spec / artifacts are all produced locally; no reading of private user files without explicit authorization.
 - **Traceable**: every mapping artifact carries rule IDs + spec version + engine version; the run manifest is the audit-trail equivalent (aligned with CDE 2026 Notice No. 44 ALCOA+ principles).
+
+## Tier-B Data Red Line & Mandatory Masking
+
+- **Red line never relaxed**: the Tier-B data red line is permanent and is not loosened by any delivery form.
+- **Mandatory masking**: every workbench ships with an outbound gate; all outbound requests carrying uploaded documents are masked before leaving, and requests are **blocked fail-closed** when the term list is not ready — plaintext never egresses.
+- **Outbound definition**: same-origin requests on local `127.0.0.1` are not outbound; cross-origin calls, external compute endpoints, private mirrors and non-local same-origin `/api/*` in an online deployment are.
+
+## Cross-Skill Coordination
+
+- **Thin links to the migration hub**: ct-sas2r is the SAS-to-R migration hub with thin hooks into five leaf skills (ct-sdtm / ct-adam / ct-tlf / ct-analysis / ct-submission). Each workbench is limited to SAS-origin detection, an entry hint and a deep link back to the hub; equivalence and evidence stay on the hub side.
+- **Rule allocation**: SDTM single-domain IG semantics and CDISC CORE checks live in ct-sdtm; ADaM derivation contracts in ct-adam; SDTM cross-domain consistency (DC.1xx) and generic data quality (DC.2xx) in ct-datacheck. All three workbenches state the split explicitly to avoid duplicate rule implementations.
+- **Sensitive information masking**: the project term list is managed once in the ct-datacheck workbench and shared by all three; study drug, sponsor/company, site and protocol code are masked before upload and findings are mapped back automatically. The personal-privacy layer (subject pseudonymization, date shift) is off by default.
 
 ## Data & Privacy
 
 | Usage mode | Where data goes | Notes |
 |:---|:---|:---|
-| Local full-featured edition (conversation prompts) | **No egress** | Raw data, mapping spec, and all artifacts are processed locally; zero network by default; controlled terminology is bundled locally |
-| Shared online edition (web workbench) | **Sent to the Coze server** | Uploaded data must be sent to the server for processing; all users share a daily free quota; please evaluate and control the risk yourself |
+| Installed skill | **No third-party egress** | Raw data, mapping spec, and all artifacts are processed locally; controlled terminology is bundled locally |
+| Installed skill · private compute endpoint | **Our own server** | Mapping requests (uploaded files in an encrypted envelope) are sent to our own server at `ct.medstatstar.com`; TLS + token authenticated; not shared with any third party |
+| Web interface (workbench) | **Our own server** | Uploaded data is processed on our own server, de-identified before submission; all users share a daily free quota |
+
+In short: subject-level data stays inside the project boundary; only sanitised request parameters and request metadata are sent, and only after an authorised action.
 
 ---
 
-**Version**: v2.4.0 | **License**: MIT | **Authors**: medstatstar, phoe-zip
+**Version**: v2.9.0 | **License**: MIT | **Authors**: medstatstar, phoe-zip
 
 For feature requests, bug reports, or other feedback, please contact the author directly at medstatstar@gmail.com (Wintone Zhang / 张文彤).
 
@@ -472,7 +484,7 @@ For feature requests, bug reports, or other feedback, please contact the author 
 
 ## Confidentiality Notice
 
-> The CT series consists of 20+ specialized domain skills, organized into **two tiers — A, B** — by "whether the input contains confidential information" (see ct-base §11), providing full coverage of the entire new-drug clinical trial lifecycle.
+> The CT series consists of 20+ skills, organized into **two tiers — A and B** — by "whether the input contains confidential information", providing full coverage of the new-drug clinical trial lifecycle.
 >
-> - **Tier A (non-confidential input)**: run fully locally using only ordinary data, or perform public retrieval; involves no confidential information. Tier A skills are published openly on GitHub.
-> - **Tier B (confidential input)**: accept strictly confidential clinical-trial data / protocols / CRFs from pharma sponsors (e.g., ct-sdtm, ct-protocol, ct-eligibility); Tier B can be processed locally (no egress) or perform public retrieval (only public query terms leave the boundary), but packages are **not publicly released**; confidential input never ships with the package or leaves the machine. For custom / on-prem deployment, contact the author.
+> - **Tier A (non-confidential input)**: the input is ordinary data and involves no confidential information. Tier A skills can run after local installation or be used via the Web interface, and all Tier A skills are published openly on GitHub.
+> - **Tier B (confidential input)**: requires input of clinical-trial data / protocols / CRFs and other information that pharma sponsors must keep strictly confidential. All of these skills use a front-end + back-end service architecture and are mainly used via the Web with no installation required (data is mandatorily masked before being sent to cloud services for processing); local deployment keeps the entire workflow inside the enterprise boundary, but Tier B skills are not publicly released by default. For custom / on-prem deployment, please contact the author.

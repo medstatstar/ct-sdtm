@@ -1,0 +1,146 @@
+# ── ClawHub 不读 .gitignore，须自列全量；规则集与 .gitignore 严格一致（§16.7 / §16.8 F12）──
+.env
+*.env
+.env.*
+*.key
+*.secret
+*.token
+secrets.json
+credentials.json
+config.local.json
+__pycache__/
+*.pyc
+*.pyo
+out/
+out_live/
+outputs/
+*.cache
+adapters/coze/
+adapters/coze_project/
+**/coze_contract.md
+**/refiner_contract.md
+**/coze_system_prompt_v*.md
+**/ops.md
+tests/
+scripts/tests/
+# 内部证据产物（precision_stats 等），不进发布包
+var/
+
+# ── 补齐双份 ignore 差异项 ──
+*.py[cod]
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+*.so
+*.egg-info/
+
+# ── 运行时遥测产物（本地落盘，禁入发布包）──
+antiscrape_telemetry*.jsonl
+*_telemetry.jsonl
+
+# ── 发布产物 / 本地备份 / 运行时残留 ──
+workbench/publish/
+_bak_*/
+_bak_skeleton_*/
+.snapshots/
+_u9b_residue/
+adapters/_u9b_residue/
+_reports/
+.ctbase_injected.json
+workbench/.__wprobe_*
+workbench/_wb_write_test
+workbench/_cthome_patch_tmp.html
+workbench/feedback_log.jsonl
+
+# ct-base 注入器备份（自动生成物，不进版本库）
+*.ctbase_bak_*
+*.bak_*
+*.bak2_*
+
+# ── 内部变更日志（含竞品对照，不随技能包发布；§9.1 / §21.9）──
+CHANGELOG.md
+
+# ── §16.12 铁律：所有技能的工作台前端，均不随技能包发布 ──
+workbench/
+
+# ── §16.25 开发工具目录（不随技能发布）──
+devtools/
+ctqa.config.json
+
+# ── §37.2-C 开发期检查器 / 数据查看器（检查标准本身是 IP，严禁随包发布）──
+scripts/wb_detail_check.py
+scripts/wb_ui_check.py
+scripts/query_entity.py
+scripts/dataset_viewer.py
+references/dataset_viewer.md
+
+# ── Coze 客户端适配层（引擎接入实现，非技能端运行部件）──
+# 注：adapters/coze_kernel.py 属 ct-base 注入件（SHARED_ASSETS），保留随包；
+# 下列四件为技能自有 / 测试件 / 已废弃，不发布。
+adapters/coze_codec.py
+adapters/coze_client.py
+adapters/coze_token_embedded.py
+adapters/ctqa_p3_wrapper.py
+
+# ── 内部工作底稿 / 溯源登记 / 评估记录（不随技能包发布）──
+# sdtm-mapper：商业软件前端抓取的 API/源码片段，属第三方资产
+references/sdtm-mapper/
+# sdtm_authority：含他机绝对路径与内部源文件校验值
+references/sdtm_authority/
+# 内部评估与模板
+references/paper_evaluations.md
+references/paper_eval_template.md
+# 内部挑战赛分析（他机路径 + 内部工作方案）
+references/cdisc2026_ai_challenge.md
+# 校验器逆向工程底料（竞品分析留痕，§21.9 仅限内部）
+references/p21_validator_reverse_engineering.md
+references/rea_reverse_engineering_methodology.md
+
+# ── 本地记忆与归档（绝不入发布包）──
+.workbuddy/
+_local_archive/
+
+# ── 本地虚拟环境与测试缓存（非源码，禁入发布包）──
+.venv-core/
+.pytest_cache/
+pytest-cache-files-*/
+
+# ── IP 保护迁移（2026-12-09 / 12-10）：四类词表真源已上后端，
+# 技能端只保留薄壳调用（kw_localize.load_lexicon → 后端），
+# 明文词典不得随技能包分发（注入 = IP 泄露）。──
+scripts/kw_lexicon.json
+references/term_map.json
+references/mesh_terms_mapping.json
+references/drug_name_map.json
+
+# ── §37.2-B 内部方法论 / 竞品情报 / 审计文档（严禁随包发布）──
+references/auto_improve_*.md
+references/intel_*.md
+references/qc_*.md
+references/INDEX.md
+references/.ctbase_refs_injected.json
+
+# 2026-12-26: CORE 引擎与规则集已上移 V2 后端；技能包不再分发第三方 CDISC 公开规则集（453 文件）
+references/cdisc_open_rules/
+
+# 2026-12-26: 派生图标冗余（权威源 assets/icon.svg / icon.png）
+assets/icon_fixed.png
+assets/icon_fixed.svg
+
+# 2026-12-26: B 档有价值资产全部上移 V2 后端，本地只留调用接口
+references/pinnacle21_validation_rules/
+references/rule_registry.json
+references/core_rules_cache.json
+references/custom_rules.json
+references/value_level_rules.json
+references/model_rules.json
+references/cdisc_zh_terms.json
+references/mapping_spec.json
+references/define2-1-0.xsl
+references/clinical_ranges.json
+references/issue_classification_taxonomy.json
+references/p21_rule_map.json
+references/rule_schema.json
+references/adam_rule_contracts.yaml
+references/adam_version_pin.json
